@@ -7,6 +7,7 @@ const rand = (a, b) => a + Math.random() * (b - a);
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small = () => innerWidth < 820;
+function safeHash(a, b, u){ try { history.replaceState(a, b, u); } catch {} }
 const store = {
   get(k){ try { return sessionStorage.getItem(k); } catch { return null; } },
   set(k, v){ try { sessionStorage.setItem(k, v); } catch {} }
@@ -211,7 +212,7 @@ function scrollToId(id){
 }
 $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   const id = a.getAttribute('href').slice(1); const el = document.getElementById(id);
-  if (!el || el.hidden) return; e.preventDefault(); closeMenu(); scrollToId(id); history.replaceState(null, '', '#' + id);
+  if (!el || el.hidden) return; e.preventDefault(); closeMenu(); scrollToId(id); safeHash(null, '', '#' + id);
 }));
 // highlight nav for the section in view
 (() => {
@@ -255,7 +256,7 @@ $('#wish-form').addEventListener('submit', e => {
   hint.textContent = '';
   userName = niceName(nameIn.value); store.set('ny-name', userName);   // session only, never sent anywhere
   renderPersonal(); unlockMagic(); FX.show(7, true);
-  setTimeout(() => { scrollToId('magic'); history.replaceState(null, '', '#magic'); }, 900);
+  setTimeout(() => { scrollToId('magic'); safeHash(null, '', '#magic'); }, 900);
   setTimeout(() => { const s = $('#wish-star-1'), r = s.getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, 80, 'gold'); s.classList.add('lit'); setTimeout(() => s.classList.remove('lit'), 1500); }, 1900);
 });
 nameIn.addEventListener('input', () => { hint.textContent = ''; });
@@ -393,7 +394,7 @@ $('#again-show').addEventListener('click', () => {
   m.textContent = `Happy New Year, ${userName || 'friend'}! 🎉 May 2027 be full of light, laughter and little miracles.`;
   FX.show(12, true); FX.rise(80); setTimeout(() => FX.show(6, true), 2200);
 });
-$('#to-top').addEventListener('click', () => { scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); history.replaceState(null, '', location.pathname + location.search); });
+$('#to-top').addEventListener('click', () => { scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); safeHash(null, '', location.pathname + location.search); });
 async function copyText(t){
   try { await navigator.clipboard.writeText(t); return true; } catch {}
   const ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select();
