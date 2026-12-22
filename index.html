@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A New Year's Dream — 2027 ✨</title>
+<meta name="description" content="New dreams, new adventures, and a brighter tomorrow!">
+<meta name="theme-color" content="#0b0d33">
+<meta property="og:title" content="A New Year's Dream — 2027 ✨">
+<meta property="og:description" content="New dreams, new adventures, and a brighter tomorrow!">
+<meta property="og:image" content="assets/art/cover.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@600;700&family=Dancing+Script:wght@500;600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header class="topbar" id="topbar">
+  <a class="logo" href="#home" aria-label="A New Year's Dream - home"><span class="gstar" aria-hidden="true">★</span><span class="logo-text">A New Year's Dream</span><span class="gstar small" aria-hidden="true">★</span></a>
+  <nav id="nav" class="nav" aria-label="Main">
+    <a class="nav-link" href="#home" data-sec="home"><span aria-hidden="true">🏠</span> Home</a>
+    <a class="nav-link" href="#gift" data-sec="gift"><span aria-hidden="true">🎁</span> Gift</a>
+    <a class="nav-link" href="#fortune" data-sec="fortune"><span aria-hidden="true">🔮</span> Fortune</a>
+    <a class="nav-link" href="#memories" data-sec="memories"><span aria-hidden="true">🖼️</span> Memories</a>
+    <a class="nav-link" href="#letter" data-sec="letter"><span aria-hidden="true">💌</span> Letter</a>
+    <a class="nav-link" href="#zone" data-sec="zone"><span aria-hidden="true">🎮</span> Activities</a>
+    <a class="nav-link" href="#love" data-sec="love"><span aria-hidden="true">★</span> Countdown</a>
+  </nav>
+  <div class="music">
+    <button id="music-btn" class="pill music-main" aria-pressed="false" aria-label="Play music"><span aria-hidden="true">♫</span><span id="music-label">Play Music</span><span class="pp" id="music-icon" aria-hidden="true">▶</span></button>
+    <button id="mute-btn" class="pill mute" aria-pressed="false" aria-label="Mute music" title="Mute / unmute">🔊</button>
+  </div>
+  <button id="burger" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+</header>
+<div id="music-status" class="music-status" role="status" aria-live="polite">Music is off — tap Play Music 🎵</div>
+
+<main>
+<!-- HOME -->
+<section id="home" class="hero" data-scene="hero">
+  <div class="scene-bg" aria-hidden="true"></div>
+  <div class="art fw fw-a" aria-hidden="true"><img src="assets/art/fw-left.jpg" alt=""></div>
+  <div class="art fw fw-b" aria-hidden="true"><img src="assets/art/fw-mid.jpg" alt=""></div>
+  <div class="art fw fw-c" aria-hidden="true"><img src="assets/art/fw-blue.jpg" alt=""></div>
+  <div class="art art-village" aria-hidden="true"><img src="assets/art/village.jpg" alt=""></div>
+  <div class="art art-girl"><img src="assets/art/girl.jpg" alt="Anime girl in a red winter coat and scarf with a white kitten, watching fireworks" width="700" height="841"></div>
+  <div class="art art-tree" aria-hidden="true"><img src="assets/art/tree.jpg" alt=""></div>
+  <div class="art art-gifts" aria-hidden="true"><img src="assets/art/gifts.jpg" alt=""></div>
+
+  <div class="hero-content">
+    <h1 class="title"><span class="t1">Happy</span><span class="t2">New Year</span><span class="t3">2027</span></h1>
+    <p class="tagline">New dreams, new adventures,<br>and a brighter tomorrow!</p>
+
+    <div class="countdown glass" id="countdown" role="timer" aria-label="Countdown to New Year 2027">
+      <div class="cd-grid" data-cdgrid>
+        <div class="cd"><b data-cd="d">00</b><span>Days</span></div>
+        <div class="cd"><b data-cd="h">00</b><span>Hours</span></div>
+        <div class="cd"><b data-cd="m">00</b><span>Minutes</span></div>
+        <div class="cd"><b data-cd="s">00</b><span>Seconds</span></div>
+      </div>
+      <p class="cd-done" data-cddone hidden>🎆 It's 2027! Happy New Year — may this be your most magical year yet! 🎆</p>
+    </div>
+
+    <form id="wish-form" class="wish-form" autocomplete="off" novalidate>
+      <label class="field"><span aria-hidden="true">👤</span><input id="name-input" type="text" maxlength="24" placeholder="What should we call you?" aria-label="What should we call you?" autocomplete="given-name"></label>
+      <p id="form-hint" class="hint" role="alert"></p>
+      <button type="submit" class="cta">✨ Reveal the Magic ✨</button>
+    </form>
+  </div>
+</section>
+
+<!-- PERSONAL MAGIC (unlocked after the form) -->
+<section id="magic" class="panel" hidden>
+  <div class="inner">
+    <h2 class="script big reveal">Happy New Year, <span data-name>friend</span>!</h2>
+    <div class="star-wrap reveal"><div class="big-star" id="wish-star-1"><div class="star-text" id="wish-text-1">2027</div></div></div>
+    <p class="lead reveal">May 2027 bring you happiness, success, peace and the courage to follow your dreams.</p>
+    <a class="cta reveal" href="#star">🌠 Meet the Magic Star</a>
+  </div>
+</section>
+
+<!-- WISHING STAR -->
+<section id="star" class="panel" data-scene="star">
+  <div class="scene-bg" aria-hidden="true"></div>
+  <div class="inner">
+    <h2 class="script big reveal">The Magic Star</h2>
+    <p class="lead reveal">Tap the star and let the sky answer.</p>
+    <div class="star-wrap reveal"><button class="big-star" id="wish-star-2" aria-label="Tap the magic star"><span class="halo"></span></button></div>
+    <p class="magic-msg" id="star-msg" role="status" aria-live="polite">✨ Tap the star ✨</p>
+  </div>
+</section>
+
+
+<!-- GIFT -->
+<section id="gift" class="panel">
+  <div class="inner">
+    <h2 class="script big reveal">Your New Year Gift</h2>
+    <p class="lead reveal" id="gift-lead">Something small, wrapped with a lot of love.</p>
+    <div id="gift-stage" class="gift-stage reveal">
+      <div class="gift-wrap">
+        <button id="gift-btn" class="gift" aria-label="Open the New Year gift">
+          <span class="glow"></span>
+          <span class="box"><span class="rib-v"></span><span class="rib-h"></span></span>
+          <span class="lid"><span class="rib-v"></span><span class="bow"><i></i><i></i><b></b></span></span>
+        </button>
+        <p class="tap" id="gift-hint">Tap the gift to open it 🎁</p>
+      </div>
+      <article class="gift-card glass" id="gift-card" aria-hidden="true">
+        <img src="assets/art/kitten.jpg" alt="A cute white kitten in a red scarf">
+        <div class="gc-text">
+          <h3 class="script" id="gift-card-title">A Year of Smiles</h3>
+          <p id="gift-card-text">…</p>
+          <button class="cta small" id="gift-again">🎁 Open Another Gift</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FORTUNE -->
+<section id="fortune" class="panel">
+  <div class="inner wide">
+    <h2 class="script big reveal">Your 2027 Fortune</h2>
+    <p class="lead reveal">Three golden cards are waiting. Tap each one to turn it over.</p>
+    <div class="cards reveal">
+      <button class="fcard" aria-label="Reveal your word of the year"><span class="fc-in"><span class="fc-back"><i>★</i></span><span class="fc-front"><small>Your Word of 2027</small><b data-f="word">—</b></span></span></button>
+      <button class="fcard" aria-label="Reveal your lucky month"><span class="fc-in"><span class="fc-back"><i>★</i></span><span class="fc-front"><small>Your Lucky Month</small><b data-f="month">—</b></span></span></button>
+      <button class="fcard" aria-label="Reveal your lucky colour"><span class="fc-in"><span class="fc-back"><i>★</i></span><span class="fc-front"><small>Your Lucky Colour</small><b data-f="colour">—</b></span></span></button>
+    </div>
+    <button class="ghost reveal" id="redraw">↺ Draw New Cards</button>
+  </div>
+</section>
+
+<!-- PROMISES -->
+<section id="promises" class="panel">
+  <div class="inner">
+    <h2 class="script big reveal">My 2027 Promises</h2>
+    <p class="lead reveal">Choose three or more promises you want to make to yourself.</p>
+    <div class="chips reveal" id="chips"></div>
+    <p class="promise-out" id="promise-out" role="status" aria-live="polite">Pick your promises ✨</p>
+  </div>
+</section>
+
+
+
+<!-- MEMORIES -->
+<section id="memories" class="panel">
+  <div class="inner wide">
+    <h2 class="script big reveal">Little Moments of the Night</h2>
+    <p class="lead reveal">Snowy rooftops, golden lights and a sky full of fireworks.</p>
+    <div class="gallery">
+      <figure class="shot s-a reveal" tabindex="0"><img src="assets/art/face.jpg" alt="Anime girl looking up at the fireworks" loading="lazy"><figcaption>Looking up at a new beginning</figcaption></figure>
+      <figure class="shot s-b reveal" tabindex="0"><img src="assets/art/village.jpg" alt="Glowing snowy village by the lake" loading="lazy"><figcaption>The village that never sleeps tonight</figcaption></figure>
+      <figure class="shot s-c reveal" tabindex="0"><img src="assets/art/kitten.jpg" alt="Sleepy white kitten in a red scarf" loading="lazy"><figcaption>Our sleepy little kitten</figcaption></figure>
+      <figure class="shot s-d reveal" tabindex="0"><img src="assets/art/tree.jpg" alt="Snowy Christmas tree with golden lights" loading="lazy"><figcaption>Lights that stay till the new year</figcaption></figure>
+      <figure class="shot s-e reveal" tabindex="0"><img src="assets/art/gifts.jpg" alt="Red gifts with golden ribbons" loading="lazy"><figcaption>Gifts under the stars</figcaption></figure>
+      <figure class="shot s-f reveal" tabindex="0"><img src="assets/art/fw-mid.jpg" alt="Golden fireworks" loading="lazy"><figcaption>Golden fireworks at midnight</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section id="letter" class="panel">
+  <div class="inner letter-stage" id="letter-stage">
+    <h2 class="script big reveal">A New Year Letter</h2>
+    <div class="env-wrap" id="env-wrap">
+      <button id="envelope" class="envelope" aria-label="Open the New Year letter">
+        <span class="env-back"></span><span class="env-paper"></span><span class="env-front"></span><span class="env-flap"></span><span class="seal">★</span>
+      </button>
+      <p class="tap" id="letter-hint">Tap the envelope to break the golden seal 💌</p>
+    </div>
+    <article class="paper" id="paper" aria-hidden="true">
+      <div class="paper-in"><p class="typed" id="typed" aria-live="polite"></p><p class="sign" id="sign">With all my love,<br>your little New Year magic ✨</p></div>
+      <div class="paper-actions"><button class="ghost small" id="skip-type">Show full letter</button><a class="cta small" id="to-love" href="#love" hidden>★ See the Countdown</a></div>
+    </article>
+  </div>
+</section>
+
+
+<!-- ACTIVITY ZONE -->
+<section id="zone" class="panel bd" style="--bd:url(assets/art/act-gift-open.jpg)">
+  <div class="inner wide">
+    <p class="eyebrow reveal">✦ New · Play &amp; Explore ✦</p>
+    <h2 class="script big reveal">The Activity Zone</h2>
+    <p class="lead reveal">Seven little adventures made just for your new year. Pick any one to begin.</p>
+    <div class="hub reveal">
+      <a class="hub-card glass" href="#mystery"><i>🎁</i><b>Mystery Gift</b><span>Pick a box, unwrap a surprise</span></a>
+      <a class="hub-card glass" href="#scrapbook"><i>📖</i><b>Memory Scrapbook</b><span>Turn the pages of little memories</span></a>
+      <a class="hub-card glass" href="#snowman"><i>⛄</i><b>Build a Snowman</b><span>Hats, scarves, eyes and more</span></a>
+      <a class="hub-card glass" href="#wish"><i>🌟</i><b>Make a Wish</b><span>Send your 2027 wish to the star</span></a>
+      <a class="hub-card glass" href="#surprise"><i>💌</i><b>Secret Envelopes</b><span>Three golden messages</span></a>
+      <a class="hub-card glass" href="#quiz"><i>✨</i><b>Mini Quiz</b><span>Five questions, one cute result</span></a>
+      <a class="hub-card glass" href="#love"><i>🎆</i><b>Final Celebration</b><span>Fireworks and your greeting</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 1 · MYSTERY GIFT GAME -->
+<section id="mystery" class="panel bd" style="--bd:url(assets/art/act-gift-open.jpg)">
+  <div class="inner wide">
+    <p class="eyebrow reveal">Activity 1</p>
+    <h2 class="script big reveal">Choose Your Mystery Gift</h2>
+    <p class="lead reveal" id="mg-lead">Three glowing gifts. Only one touch decides your surprise.</p>
+    <div class="mg-row reveal" id="mg-row">
+      <button class="mg-gift" data-i="0" aria-label="Pick the red gift"><img src="assets/art/gift-red.jpg" alt="Red gift box with golden ribbon"><span class="flash"></span></button>
+      <button class="mg-gift" data-i="1" aria-label="Pick the blue gift"><img src="assets/art/gift-blue.jpg" alt="Blue gift box with silver ribbon"><span class="flash"></span></button>
+      <button class="mg-gift" data-i="2" aria-label="Pick the purple gift"><img src="assets/art/gift-purple.jpg" alt="Purple gift box with golden ribbon"><span class="flash"></span></button>
+    </div>
+    <article class="mg-card glass" id="mg-card" aria-live="polite" hidden>
+      <div class="mg-emoji" id="mg-emoji">🎁</div>
+      <h3 class="script" id="mg-title"></h3>
+      <p id="mg-text"></p>
+      <div class="actions"><button class="cta small" id="mg-again">🎁 Try Another Gift</button></div>
+    </article>
+    <a class="ghost next-link reveal" href="#scrapbook">Next: Memory Scrapbook ↓</a>
+  </div>
+</section>
+
+<!-- 2 · MEMORY SCRAPBOOK -->
+<section id="scrapbook" class="panel bd" style="--bd:url(assets/art/act-scrapbook.jpg)">
+  <div class="inner wide">
+    <p class="eyebrow reveal">Activity 2</p>
+    <h2 class="script big reveal">Memory Scrapbook</h2>
+    <div class="book reveal" id="book" tabindex="0" aria-label="Scrapbook. Use the arrow keys or buttons to turn pages.">
+      <div class="leaf" id="leaf">
+        <figure class="sb-photo" id="sb-photo"><img id="sb-img" src="assets/art/polaroid-1.jpg" alt=""><span class="tape"></span></figure>
+        <div class="sb-text"><small id="sb-no">Page 1 of 6</small><h3 class="script" id="sb-title"></h3><p id="sb-msg"></p><span class="sb-doodle" id="sb-doodle">♡</span></div>
+      </div>
+    </div>
+    <div class="sb-ctrl reveal">
+      <button class="ghost small" id="sb-prev" aria-label="Previous page">◀ Back</button>
+      <div class="dots" id="sb-dots" role="tablist" aria-label="Scrapbook pages"></div>
+      <button class="ghost small" id="sb-next" aria-label="Next page">Next ▶</button>
+    </div>
+    <a class="ghost next-link reveal" href="#snowman">Next: Build Your Snowman ↓</a>
+  </div>
+</section>
+
+<!-- 3 · BUILD YOUR SNOWMAN -->
+<section id="snowman" class="panel bd" style="--bd:url(assets/art/act-snowman.jpg)">
+  <div class="inner wide">
+    <p class="eyebrow reveal">Activity 3</p>
+    <h2 class="script big reveal">Build Your Snowman</h2>
+    <p class="lead reveal">Pick a hat, a scarf, eyes and an accessory. Make it truly yours.</p>
+    <div class="sm-wrap reveal">
+      <div class="sm-stage glass"><svg id="sm-svg" viewBox="0 0 300 380" role="img" aria-label="Your custom snowman"></svg><p class="sm-name" id="sm-name"></p></div>
+      <div class="sm-panel glass" id="sm-panel"></div>
+    </div>
+    <div class="actions reveal">
+      <button class="cta small" id="sm-done">✨ Show My Snowman</button>
+      <button class="ghost small" id="sm-random">🎲 Surprise Me</button>
+      <button class="ghost small" id="sm-reset">↺ Reset</button>
+    </div>
+    <p class="sm-final" id="sm-final" role="status" aria-live="polite" hidden></p>
+    <a class="ghost next-link reveal" href="#wish">Next: Make a Wish ↓</a>
+  </div>
+</section>
+
+<!-- 4 · MAKE A WISH -->
+<section id="wish" class="panel bd" style="--bd:url(assets/art/act-star.jpg)">
+  <div class="inner">
+    <p class="eyebrow reveal">Activity 4</p>
+    <h2 class="script big reveal">Make a Wish for 2027</h2>
+    <form id="wish-form2" class="wish2 glass reveal" autocomplete="off" novalidate>
+      <label for="wish-input2" class="sr">Your wish for 2027</label>
+      <input id="wish-input2" type="text" maxlength="90" placeholder="Write your wish for 2027…">
+      <button class="cta small" type="submit">★ Make My Wish</button>
+    </form>
+    <p class="hint" id="wish-hint" role="alert"></p>
+    <div class="wstar" id="wstar" hidden>
+      <div class="star-wrap"><button class="big-star" id="wish-star-3" aria-label="Tap the golden star to send your wish"><span class="halo"></span></button></div>
+      <p class="tap" id="wstar-tip">Tap the golden star to send your wish ✨</p>
+    </div>
+    <article class="wish-reveal glass" id="wish-reveal" hidden aria-live="polite">
+      <small>Your wish for 2027</small>
+      <p class="script" id="wish-out"></p>
+      <span>Sealed in the stars. Kept only in this browser tab. ✨</span>
+      <button class="ghost small" id="wish-again">★ Make Another Wish</button>
+    </article>
+    <a class="ghost next-link reveal" href="#surprise">Next: Secret Envelopes ↓</a>
+  </div>
+</section>
+
+<!-- SURPRISE -->
+<section id="surprise" class="panel bd" style="--bd:url(assets/art/act-cozy.jpg)" data-scene="envelopes">
+  <div class="scene-bg" aria-hidden="true"></div>
+  <div class="inner wide">
+    <h2 class="script big reveal">Secret Envelopes</h2>
+    <p class="lead reveal">Three golden envelopes. Open one to read it — tap again to close it.</p>
+    <div class="envs">
+      <div class="envi reveal">
+        <button class="env" aria-expanded="false" aria-label="Open the Happiness envelope">
+          <span class="e-back"></span>
+          <span class="e-paper"><i>Happiness</i><em>May small joys find you every single day — a warm cup, a kind word, a laugh that makes your whole heart feel light.</em><b class="e-sur">🍫 Surprise inside: treat yourself to your favourite sweet today. You have earned it.</b></span>
+          <span class="e-front"></span><span class="e-flap"></span><span class="e-seal">★</span>
+        </button><p class="e-label">Happiness</p>
+      </div>
+      <div class="envi reveal">
+        <button class="env" aria-expanded="false" aria-label="Open the Dreams envelope">
+          <span class="e-back"></span>
+          <span class="e-paper"><i>Dreams</i><em>Keep looking up, just like the stars do. Every dream you carry is already on its way to you — be brave and keep walking.</em><b class="e-sur">🌙 Surprise inside: write one dream on paper tonight and tuck it under your pillow.</b></span>
+          <span class="e-front"></span><span class="e-flap"></span><span class="e-seal">★</span>
+        </button><p class="e-label">Dreams</p>
+      </div>
+      <div class="envi reveal">
+        <button class="env" aria-expanded="false" aria-label="Open the New Beginnings envelope">
+          <span class="e-back"></span>
+          <span class="e-paper"><i>New Beginnings</i><em>A fresh page, a fresh sky. Let go of what weighed you down — 2027 is yours to paint in every colour you love.</em><b class="e-sur">📸 Surprise inside: take a photo of today. Next year you will love how far you have come.</b></span>
+          <span class="e-front"></span><span class="e-flap"></span><span class="e-seal">★</span>
+        </button><p class="e-label">New Beginnings</p>
+      </div>
+    </div>
+    <a class="ghost next-link reveal" href="#quiz">Next: Mini New Year Quiz ↓</a>
+  </div>
+</section>
+
+<!-- 6 · MINI QUIZ -->
+<section id="quiz" class="panel bd" style="--bd:url(assets/art/act-balcony.jpg)">
+  <div class="inner">
+    <p class="eyebrow reveal">Activity 6</p>
+    <h2 class="script big reveal">Mini New Year Quiz</h2>
+    <div class="quiz glass reveal" id="quiz-box">
+      <div class="q-top"><span id="q-count">Question 1 of 5</span><div class="q-bar"><i id="q-prog"></i></div></div>
+      <div id="q-main">
+        <h3 id="q-text"></h3>
+        <div class="q-opts" id="q-opts"></div>
+        <p class="q-fb" id="q-fb" role="status" aria-live="polite"></p>
+        <button class="cta small" id="q-next" hidden>Next ▶</button>
+      </div>
+      <div id="q-result" class="q-result" hidden>
+        <img src="assets/art/kitten.jpg" alt="A cute white kitten in a red scarf">
+        <p class="eyebrow">Your New Year spirit is</p>
+        <h3 class="script" id="r-title"></h3>
+        <p id="r-text"></p>
+        <button class="cta small" id="q-again">↺ Play Again</button>
+      </div>
+    </div>
+    <a class="ghost next-link reveal" href="#love">Next: Final Celebration ↓</a>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section id="love" class="panel final" data-scene="village">
+  <div class="scene-bg" aria-hidden="true"></div>
+  <div class="inner">
+    <h2 class="script big reveal">With Love, <span data-name>friend</span></h2>
+    <p class="final-line reveal">Here's to new beginnings, bigger dreams and beautiful memories.</p>
+    <p class="final-line strong reveal">May 2027 be your most magical year yet.</p>
+    <div class="countdown glass final-cd reveal" id="countdown2" role="timer" aria-label="Countdown to New Year 2027">
+      <p class="cd-title">The countdown to 2027</p>
+      <div class="cd-grid" data-cdgrid>
+        <div class="cd"><b data-cd="d">00</b><span>Days</span></div>
+        <div class="cd"><b data-cd="h">00</b><span>Hours</span></div>
+        <div class="cd"><b data-cd="m">00</b><span>Minutes</span></div>
+        <div class="cd"><b data-cd="s">00</b><span>Seconds</span></div>
+      </div>
+      <p class="cd-done" data-cddone hidden>🎆 It's 2027! Happy New Year — may this be your most magical year yet! 🎆</p>
+    </div>
+    <div class="actions reveal">
+      <button class="cta" id="again-show">🎆 Celebrate 2027!</button>
+      <button class="ghost" id="share">🔗 Share This Website</button>
+      <button class="ghost" id="to-top">↑ Back to Home</button>
+    </div>
+    <p class="celebrate-msg" id="celebrate-msg" role="status" aria-live="polite" hidden></p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">Made with love · Happy New Year 2027 ✨</footer>
+<div class="lightbox" id="lightbox" hidden><button class="lb-close" aria-label="Close">✕</button><img alt=""><p></p></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
